@@ -33,9 +33,13 @@ jobs:
             marp-builder \
             npm run build
 
-      - name: Create dist directory
+      - name: Copy static assets
         run: |
-          mkdir -p dist
+          find materials -type f ! -name '*.md' | while read f; do
+            dest="dist/${f#materials/}"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done
 
       - uses: actions/configure-pages@v5
 
