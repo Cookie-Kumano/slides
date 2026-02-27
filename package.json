@@ -1,0 +1,28 @@
+{
+  "name": "slides",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:html": "marp --input-dir materials --output dist",
+    "build:pdf": "marp --input-dir materials --output dist --pdf",
+    "build": "npm run build:html && npm run build:pdf",
+    "preview": "marp -s materials",
+    "themes:update": "mkdir -p themes && curl -fsSL https://cookie-kumano.github.io/marp-cookie/marp-cookie.css -o themes/marp-cookie.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cookie-Kumano/slides.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Cookie-Kumano/slides/issues"
+  },
+  "homepage": "https://github.com/Cookie-Kumano/slides#readme",
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.2.3",
+    "prettier": "^3.8.1"
+  }
+}

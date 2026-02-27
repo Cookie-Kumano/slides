@@ -1,0 +1,49 @@
+name: Build and Deploy Slides
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t marp-builder .
+
+      - name: Build slides (HTML + PDF)
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            marp-builder \
+            npm run build
+
+      - name: Create dist directory
+        run: |
+          mkdir -p dist
+
+      - uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

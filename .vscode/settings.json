@@ -1,0 +1,11 @@
+{
+  "markdown.marp.themes": [
+    "https://cookie-kumano.github.io/marp-cookie/marp-cookie.css"
+  ],
+  "markdown.marp.html": "all",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
