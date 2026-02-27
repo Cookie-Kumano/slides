@@ -33,6 +33,9 @@ jobs:
             marp-builder \
             npm run build
 
+      - name: Fix dist permissions
+        run: sudo chown -R $USER dist
+
       - name: Copy static assets
         run: |
           find materials -type f ! -name '*.md' | while read f; do
