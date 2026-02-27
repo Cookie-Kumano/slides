@@ -19,6 +19,13 @@ jobs:
       - name: Build Docker image
         run: docker build -t marp-builder .
 
+      - name: Fetch CSS theme
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            marp-builder \
+            npm run themes:update
+
       - name: Build slides (HTML + PDF)
         run: |
           docker run --rm \
